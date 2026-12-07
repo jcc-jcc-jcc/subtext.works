@@ -444,6 +444,25 @@
         .index-body .index-row:hover { opacity: 1; }
         .copyright { opacity: 1; }
         @media (max-width: 560px) { .index-body:hover .index-row { opacity: 1; } }
+
+        /* Wider screens: logo on the left, about / engagements / contact as a column on the right.
+           The column narrows and the logo shifts left on mid-size windows so nothing overlaps. */
+        @media (min-width: 700px) {
+            .page { padding-top: calc(50vh - 50px); }
+            .logo-unit {
+                position: absolute;
+                left: min(33.5%, calc(61.5% - 280px));
+                top: calc(50vh - 4px);
+                transform: translate(-50%, -50%);
+            }
+            .site-title { margin-bottom: 0; }
+            .projects-section {
+                --colw: min(580px, calc(77% - 40px));
+                align-self: flex-start;
+                width: var(--colw);
+                margin-left: calc(61.5% - var(--colw) / 2);
+            }
+        }
     </style>
 </head>
 <body>
@@ -460,8 +479,8 @@
             <button class="projects-title drop-toggle" type="button" aria-expanded="false" aria-controls="aboutPanel">about <span class="sign" aria-hidden="true">+</span></button>
             <div class="drop-panel" id="aboutPanel"><div class="drop-inner">
             <div class="about">
-                <p>Subtext Works is an advisory practice for creative companies and brands. Based in New York City, we work with founders, executives, boards and family offices across Europe and the US, providing strategic counsel, taking on defined projects and stepping into fractional leadership roles. Our work focuses on turning ambitious creative visions into companies built to last.</p>
-                <p>Subtext Works was founded by Johan Christian Chen. As CEO of Frama from 2016 to 2024, he led its growth into a global brand spanning furniture, lighting, body care and hospitality. Johan is also co-owner of the design publication Ark Journal.</p>
+                <p>Subtext Works, founded by Johan Christian Chen in 2024, is an advisory practice for creative companies and brands, from emerging ventures to established global businesses. Advice is understood here not as a view offered from a distance, but as a form of building: a close and continuing engagement with the people, ideas and decisions that give a company its shape and direction.</p>
+                <p>Working with founders, executives, boards and family offices across Europe and the US, as strategic advisor, on defined projects or in fractional leadership roles, the practice attends to both what a company does and what it means, its structure as well as its subtext. Each engagement follows a structured approach, attentive to the particular context of every company, and moves toward clear decisions on strategy, organisation, brand and growth. The work draws on Johan's experience as CEO of Frama in Copenhagen from 2016 to 2024, where he led the company's growth across furniture, lighting, body care and hospitality, and on his role as partner in the design publication Ark Journal. The practice is based in New York City.</p>
             </div>
             </div></div>
             </div>
